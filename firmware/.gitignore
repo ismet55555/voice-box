@@ -1,0 +1,60 @@
+# =============================================================================
+#  firmware/.gitignore: Rust / embedded (esp-hal on XIAO ESP32-C3)
+#  Patterns here are relative to firmware/
+# =============================================================================
+
+# --- Cargo build output -------------------------------------------------------
+# Compiled objects, the ELF and intermediate files. Rebuilt by `cargo build`.
+target/
+debug/
+vendor/
+
+# NOTE: Cargo.lock is deliberately NOT ignored.
+# This is a binary (firmware), not a library: committing the lock file pins
+# the exact esp-hal / esp-rtos / embassy versions that are known to work, so
+# a fresh clone builds the same firmware. Embedded crates move fast, which
+# makes this important.
+
+# --- Flashing / debug artifacts -----------------------------------------------
+# Only exist if you export images by hand (e.g. `espflash save-image`).
+# The audio clips in audio/*.raw are NOT matched here and should be committed.
+*.bin
+*.elf
+*.hex
+*.map
+*.uf2
+
+# --- Rust tooling leftovers ----------------------------------------------------
+# rustfmt backup files
+**/*.rs.bk
+# MSVC debug info (Windows builds of host tools)
+*.pdb
+# Coverage / profiling output
+*.profraw
+*.profdata
+
+# --- Editors / IDEs -------------------------------------------------------------
+.idea/
+.vscode/*
+# Keep shared VS Code settings (e.g. rust-analyzer target config), if present
+!.vscode/settings.json
+!.vscode/extensions.json
+*.sublime-project
+*.sublime-workspace
+.project
+Session.vim
+.Session.vim
+
+# --- General / OS -----------------------------------------------------------------
+.DS_Store
+Thumbs.db
+*.log
+*.tmp
+*.swp
+*.bak
+
+# --- Secrets ---------------------------------------------------------------------
+# Not needed today (no Wi-Fi), but protects future credentials
+*.env
+.env*
+**/*secret*
